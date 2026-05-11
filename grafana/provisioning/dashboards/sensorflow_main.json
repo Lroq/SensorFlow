@@ -1,0 +1,27 @@
+{
+  "title": "SensorFlow Overview",
+  "panels": [
+    {
+      "title": "Dernières Mesures",
+      "type": "timeseries",
+      "datasource": "PostgreSQL",
+      "targets": [
+        {
+          "rawSql": "SELECT timestamp as time, value FROM sensor_readings ORDER BY timestamp ASC",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "title": "Nombre d'Alertes Actives",
+      "type": "stat",
+      "datasource": "PostgreSQL",
+      "targets": [
+        {
+          "rawSql": "SELECT count(*) FROM alerts WHERE resolved = false",
+          "format": "table"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL
+    type: postgres
+    url: postgres:5432
+    user: sensorflow_admin
+    secureJsonData:
+      password: change_me_securely_123
+    database: sensorflow
+    jsonData:
+      sslmode: 'disable'
+    isDefault: true
