@@ -70,6 +70,10 @@ Les capteurs publient sur le topic `sensors/{deviceId}/data` au format JSON :
 }
 ```
 
+## MQTT Message Format (English example)
+
+Each sensor publishes its readings to the topic `sensors/{deviceId}/data`, where the device identifier is carried by the topic itself rather than by the JSON payload. This choice keeps the payload minimal — timestamp, metric, type and value — and lets the broker's access-control rules restrict a given device to its own topic branch. The backend subscribes with a wildcard (`sensors/+/data`), extracts the `deviceId` from the topic name, and attaches it to the `SensorReading` entity before it is persisted. Placing the identifier in the topic was decided while writing this section of the README, before `MqttSubscriberService` existed. Changing it at that stage cost nothing; changing it once the broker ACLs and the persistence layer had been written would have meant touching both.
+
 ## Seuils d'alerte configurés
 
 | Unité | WARNING | CRITICAL |
